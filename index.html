@@ -108,7 +108,7 @@
     </div>
 
     <!-- Redesigned Hero Section (Updated) -->
-    <header class="relative w-full overflow-hidden flex flex-col justify-end pt-44 pb-14 md:pt-48 md:pb-24 min-h-screen">
+    <header class="relative w-full overflow-hidden flex flex-col justify-between pt-24 sm:pt-28 pb-14 md:pb-24 gap-10 min-h-screen">
       <!-- Background Particle Canvas Layer -->
       <div class="absolute inset-0 z-0 bg-[#050507]">
         <div id="hero-particles" class="w-full h-full"></div>
@@ -120,8 +120,8 @@
       <!-- Hidden Video for MediaPipe Hand Tracking -->
       <video id="input-video" class="fixed top-0 left-0 w-1 h-1 opacity-0 pointer-events-none z-[-1]" playsinline></video>
 
-      <!-- Responsive Top HUD: Audio/Hand-Tracking (Left) + Live & Mode/Palette Controls (Right) -->
-      <div class="absolute top-24 inset-x-4 md:inset-x-12 z-20 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none animate-slide-up [animation-delay:2.5s] opacity-0">
+      <!-- Responsive Top HUD (In-Flow so it never overlaps hero content at any resolution) -->
+      <div class="relative z-20 w-full max-w-[90rem] mx-auto px-4 md:px-12 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none animate-slide-up [animation-delay:2.5s] opacity-0">
         <!-- Left: Audio & Hand-Tracking -->
         <div class="flex items-center justify-between sm:justify-start gap-2 pointer-events-auto">
           <div class="flex items-center gap-2">
@@ -168,9 +168,9 @@
         </div>
       </div>
 
-      <div class="relative z-10 w-full max-w-[90rem] mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-12 gap-6 items-end">
+      <div class="relative z-10 w-full max-w-[90rem] mx-auto px-4 sm:px-6 md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-end">
         <!-- Left Column: Primary Headline (Spans 7 columns to create gap) -->
-        <div class="md:col-span-7 relative">
+        <div class="lg:col-span-7 relative">
           <!-- Decorative Label -->
           <div class="flex items-center gap-3 mb-6 animate-slide-up [animation-delay:1.2s] opacity-0">
             <span class="h-[1px] w-8 bg-white/60"></span>
@@ -180,19 +180,19 @@
           </div>
 
           <h1 class="font-bricolage text-white leading-[0.85] tracking-tight font-semibold">
-            <span class="block text-[15vw] md:text-[9rem] lg:text-[11rem] animate-slide-up [animation-delay:1.4s] opacity-0 mix-blend-normal text-white drop-shadow-2xl">
+            <span class="block text-[15vw] md:text-[8.5rem] lg:text-[9.5rem] xl:text-[11rem] animate-slide-up [animation-delay:1.4s] opacity-0 mix-blend-normal text-white drop-shadow-2xl">
               ROHIT
             </span>
             <div class="flex items-baseline gap-4 md:gap-8 -mt-2 md:-mt-8 animate-slide-up [animation-delay:1.6s] opacity-0">
-              <span class="text-[15vw] md:text-[9rem] lg:text-[11rem] text-white drop-shadow-2xl">
+              <span class="text-[15vw] md:text-[8.5rem] lg:text-[9.5rem] xl:text-[11rem] text-white drop-shadow-2xl">
                 GHOSH
               </span>
             </div>
           </h1>
         </div>
 
-        <!-- Right Column: Description & Specs (Starts at col 9, leaving col 8 empty) -->
-        <div class="md:col-span-4 md:col-start-9 flex flex-col justify-end pb-4 md:pb-8">
+        <!-- Right Column: Description & Specs (Starts at col 9, leaving col 8 empty on lg+) -->
+        <div class="lg:col-span-4 lg:col-start-9 flex flex-col justify-end pb-4 lg:pb-8">
           <!-- High Contrast Glassmorphism Card -->
           <div class="overflow-hidden animate-slide-up [animation-delay:1.8s] md:p-8 [--fx-filter:blur(10px)_liquid-glass(5,10)_saturate(1.25)_noise(0.5,1,0)] bg-neutral-950/60 opacity-0 border-white/10 border rounded-2xl ring-white/5 ring-1 pt-6 pr-6 pb-6 pl-6 relative shadow-2xl backdrop-blur-2xl">
             <!-- Shimmer Overlay -->
