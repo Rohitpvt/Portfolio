@@ -29,6 +29,16 @@
   });
 })();
 
+function toggleMobileNav(forceOpen) {
+  const menu = document.getElementById("mobile-nav-menu");
+  if (!menu) return;
+  if (typeof forceOpen === "boolean") {
+    menu.classList.toggle("hidden", !forceOpen);
+  } else {
+    menu.classList.toggle("hidden");
+  }
+}
+
 let moreProjectsExpanded = false;
 
 function toggleMoreProjects(forceShow) {
@@ -65,11 +75,11 @@ function updateMissionFilter(category) {
   btns.forEach((b) => {
     if (!b) return;
     b.className =
-      "filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 text-white/50 hover:text-white hover:bg-white/5";
+      "filter-btn px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-2 text-white/50 hover:text-white hover:bg-white/5";
   });
 
   const activeClass =
-    "filter-btn px-5 py-2.5 rounded-full text-sm font-medium transition-all duration-300 flex items-center gap-2 bg-white text-neutral-950 shadow-lg shadow-white/5 scale-105";
+    "filter-btn px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-300 flex items-center gap-2 bg-white text-neutral-950 shadow-lg shadow-white/5 scale-105";
 
   document.querySelectorAll(".more-project-card").forEach((card) => {
     const cat = card.getAttribute("data-category");
@@ -90,8 +100,8 @@ function updateMissionFilter(category) {
       cardGateway.classList.remove("opacity-0", "flex-[0]");
       cardTitan.classList.remove("opacity-0", "flex-[0]");
 
-      stackRight.classList.remove("md:col-span-12");
-      stackRight.classList.add("md:col-span-4");
+      stackRight.classList.remove("lg:col-span-12");
+      stackRight.classList.add("lg:col-span-4");
       cardGateway.classList.add("flex-1");
       cardTitan.classList.add("flex-1");
     }, 50);
@@ -112,8 +122,8 @@ function updateMissionFilter(category) {
     stackRight.classList.remove("opacity-0", "scale-95", "hidden");
     cardTitan.classList.remove("opacity-0", "flex-[0]");
 
-    stackRight.classList.remove("md:col-span-12");
-    stackRight.classList.add("md:col-span-4");
+    stackRight.classList.remove("lg:col-span-12");
+    stackRight.classList.add("lg:col-span-4");
     cardTitan.classList.add("flex-1");
   } else if (category === "ai-ml") {
     btnAi.className = activeClass;
@@ -133,8 +143,8 @@ function updateMissionFilter(category) {
     stackRight.classList.remove("opacity-0", "scale-95", "hidden");
     cardGateway.classList.remove("opacity-0", "flex-[0]");
 
-    stackRight.classList.remove("md:col-span-4");
-    stackRight.classList.add("md:col-span-12");
+    stackRight.classList.remove("lg:col-span-4");
+    stackRight.classList.add("lg:col-span-12");
     cardGateway.classList.add("flex-1");
   }
 }
