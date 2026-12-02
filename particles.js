@@ -43,7 +43,7 @@ if (container) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(initW, initH);
   renderer.toneMapping = THREE.CineonToneMapping;
-  renderer.toneMappingExposure = isMobile ? 1.6 : 1.2;
+  renderer.toneMappingExposure = isMobile ? 1.9 : 1.2;
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -308,7 +308,7 @@ if (container) {
       glow = pow(max(glow, 0.0001), ${isMobile ? '0.85' : '1.5'});
 
       vec3 col = mix(uColor1, uColor2, smoothstep(-20.0, 20.0, vColor.x + vColor.y));
-      gl_FragColor = vec4(col, min(1.0, vAlpha * glow * ${isMobile ? '1.6' : '1.0'}));
+      gl_FragColor = vec4(col, min(1.0, vAlpha * glow * ${isMobile ? '2.0' : '1.0'}));
     }
   `;
 
