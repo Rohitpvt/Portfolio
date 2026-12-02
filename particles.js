@@ -8,8 +8,8 @@ const container = document.getElementById('hero-particles');
 if (container) {
   const isMobile = window.innerWidth < 768;
   const CONFIG = {
-    particleCount: isMobile ? 65000 : 120000,
-    cameraZ: isMobile ? 40 : 28,
+    particleCount: isMobile ? 22000 : 120000,
+    cameraZ: isMobile ? 38 : 28,
     bgColor: 0x030305,
   };
 
@@ -43,7 +43,7 @@ if (container) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(initW, initH);
   renderer.toneMapping = THREE.CineonToneMapping;
-  renderer.toneMappingExposure = 1.2;
+  renderer.toneMappingExposure = isMobile ? 1.6 : 1.2;
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -178,7 +178,7 @@ if (container) {
     }
 
     vec3 getPosSphere(float idx) {
-      float phi = acos(-1.0 + (2.0 * idx) / ${CONFIG.particleCount}.0);
+      float phi = acos(clamp(-1.0 + (2.0 * idx) / ${CONFIG.particleCount}.0, -0.9999, 0.9999));
       float theta = sqrt(${CONFIG.particleCount}.0 * 3.1415926) * phi;
       float r = 12.0 + aRandom.x * 2.0;
       return vec3(r * sin(phi) * cos(theta), r * sin(phi) * sin(theta), r * cos(phi));
@@ -305,10 +305,10 @@ if (container) {
       if (dist > 0.5) discard;
 
       float glow = 1.0 - smoothstep(0.0, 0.5, dist);
-      glow = pow(glow, 1.5);
+      glow = pow(max(glow, 0.0001), 1.5);
 
       vec3 col = mix(uColor1, uColor2, smoothstep(-20.0, 20.0, vColor.x + vColor.y));
-      gl_FragColor = vec4(col, vAlpha * glow);
+      gl_FragColor = vec4(col, min(1.0, vAlpha * glow * ${isMobile ? '1.6' : '1.0'}));
     }
   `;
 
@@ -391,10 +391,30 @@ if (container) {
 
   // --- WEBCAM HAND TRACKING (MediaPipe Hands) ---
   let handsStarted = false;
+  let camInstance = null;
   const initHandTracking = async () => {
-    if (handsStarted) return;
     const btn = document.getElementById('btn-cam');
+    const statusEl = document.getElementById('hand-status');
     const videoElement = document.getElementById('input-video');
+
+    if (handsStarted) {
+      try {
+        if (camInstance && typeof camInstance.stop === 'function') camInstance.stop();
+        if (videoElement?.srcObject) {
+          videoElement.srcObject.getTracks().forEach((t) => t.stop());
+          videoElement.srcObject = null;
+        }
+      } catch (e) {}
+      handsStarted = false;
+      STATE.hands.active = false;
+      STATE.hands.left.target.set(-100, 0, 0);
+      STATE.hands.right.target.set(100, 0, 0);
+      statusEl?.classList.add('hidden');
+      statusEl?.classList.remove('flex');
+      btn?.classList.remove('border-emerald-500/50', 'text-emerald-400');
+      return;
+    }
+
     if (!window.Hands || !window.Camera || !videoElement) {
       alert('Hand tracking libraries are still loading. Please try again in a moment.');
       return;
@@ -408,26 +428,27 @@ if (container) {
 
       hands.setOptions({
         maxNumHands: 2,
-        modelComplexity: 1,
+        modelComplexity: isMobile ? 0 : 1,
         minDetectionConfidence: 0.5,
         minTrackingConfidence: 0.5,
       });
 
       hands.onResults(onHandsResults);
 
-      const cam = new window.Camera(videoElement, {
+      camInstance = new window.Camera(videoElement, {
         onFrame: async () => {
-          await hands.send({ image: videoElement });
+          if (handsStarted) await hands.send({ image: videoElement });
         },
-        width: 640,
-        height: 480,
+        width: isMobile ? 320 : 640,
+        height: isMobile ? 240 : 480,
       });
 
-      await cam.start();
       handsStarted = true;
+      await camInstance.start();
       btn?.classList.remove('animate-pulse');
       btn?.classList.add('border-emerald-500/50', 'text-emerald-400');
     } catch (err) {
+      handsStarted = false;
       console.error('Camera Init Error:', err);
       btn?.classList.remove('animate-pulse');
       alert('Could not access camera. Please allow camera permissions.');
@@ -577,7 +598,11 @@ if (container) {
       camera.lookAt(0, 0, 0);
     }
 
-    composer.render();
+    if (isMobile) {
+      renderer.render(scene, camera);
+    } else {
+      composer.render();
+    }
   }
 
   animate();
