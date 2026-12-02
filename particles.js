@@ -263,13 +263,23 @@ if (container) {
       }
 
       if (uHandRight.x < 90.0) {
-        float d = distance(pos, uHandRight);
-        float influence = smoothstep(12.0, 0.0, d);
-        if (uHandRightState < 0.0) {
-          pos = mix(pos, uHandRight, influence * 0.3);
+        if (uHandRightState == 0.0) {
+          // Mouse hover: use screen-plane XY distance so front/back Nebula particles (z = ±14) disperse cleanly
+          float d = length(pos.xy - uHandRight.xy);
+          float influence = smoothstep(12.0, 0.0, d);
+          vec2 xyDir = length(pos.xy - uHandRight.xy) > 0.001 ? normalize(pos.xy - uHandRight.xy) : vec2(0.0, 1.0);
+          pos.xy += xyDir * influence * 8.0;
+          pos.z += (aRandom.z - 0.5) * influence * 4.0;
         } else {
-          vec3 dir = length(pos - uHandRight) > 0.001 ? normalize(pos - uHandRight) : vec3(0.0, 1.0, 0.0);
-          pos += dir * influence * 8.0;
+          // Webcam 3D hand tracking: use full 3D distance
+          float d = distance(pos, uHandRight);
+          float influence = smoothstep(12.0, 0.0, d);
+          if (uHandRightState < 0.0) {
+            pos = mix(pos, uHandRight, influence * 0.3);
+          } else {
+            vec3 dir = length(pos - uHandRight) > 0.001 ? normalize(pos - uHandRight) : vec3(0.0, 1.0, 0.0);
+            pos += dir * influence * 8.0;
+          }
         }
       }
 
