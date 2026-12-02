@@ -8,9 +8,9 @@ const container = document.getElementById('hero-particles');
 if (container) {
   const isMobile = window.innerWidth < 768;
   const CONFIG = {
-    particleCount: isMobile ? 55000 : 110000,
+    particleCount: isMobile ? 65000 : 120000,
     cameraZ: isMobile ? 40 : 28,
-    bgColor: 0x050507,
+    bgColor: 0x030305,
   };
 
   const STATE = {
@@ -64,14 +64,14 @@ if (container) {
     0.85
   );
   bloomPass.threshold = 0.1;
-  bloomPass.strength = 0.95;
+  bloomPass.strength = 1.0;
   bloomPass.radius = 0.8;
 
   const outputShader = {
     uniforms: {
       tDiffuse: { value: null },
       uTime: { value: 0 },
-      uRGBShift: { value: 0.0018 },
+      uRGBShift: { value: 0.002 },
     },
     vertexShader: `
       varying vec2 vUv;
@@ -100,7 +100,7 @@ if (container) {
         float b = texture2D(tDiffuse, uv - offset).b;
 
         vec3 color = vec3(r, g, b);
-        float noise = (random(uv + uTime) - 0.5) * 0.035;
+        float noise = (random(uv + uTime) - 0.5) * 0.04;
         color += noise;
 
         gl_FragColor = vec4(color, 1.0);
@@ -491,23 +491,29 @@ if (container) {
   document.getElementById('btn-audio')?.addEventListener('click', setupAudio);
   document.getElementById('btn-cam')?.addEventListener('click', initHandTracking);
 
-  // --- MOUSE & TOUCH FALLBACK ---
+  // --- MOUSE & TOUCH FALLBACK (Exact world-space projection at z=0) ---
   const heroHeader = container.closest('header') || window;
   const updatePointer = (clientX, clientY) => {
     if (STATE.hands.active) return;
     const rect = container.getBoundingClientRect();
-    const x = ((clientX - rect.left) / rect.width) * 2 - 1;
-    const y = -((clientY - rect.top) / rect.height) * 2 + 1;
-    STATE.hands.right.target.set(x * 30, y * 20, 0);
+    if (clientY < rect.top || clientY > rect.bottom || clientX < rect.left || clientX > rect.right) {
+      STATE.hands.right.target.set(100, 0, 0);
+      return;
+    }
+    const ndcX = ((clientX - rect.left) / rect.width) * 2 - 1;
+    const ndcY = -((clientY - rect.top) / rect.height) * 2 + 1;
+    const halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+    const halfW = halfH * camera.aspect;
+    STATE.hands.right.target.set(ndcX * halfW, ndcY * halfH, 0);
     STATE.hands.right.state = 0;
   };
 
-  heroHeader.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
+  window.addEventListener('mousemove', (e) => updatePointer(e.clientX, e.clientY));
   heroHeader.addEventListener('touchmove', (e) => {
     if (e.touches[0]) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
   }, { passive: true });
 
-  heroHeader.addEventListener('mouseleave', () => {
+  document.addEventListener('mouseleave', () => {
     if (!STATE.hands.active) STATE.hands.right.target.set(100, 0, 0);
   });
 
