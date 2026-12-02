@@ -266,9 +266,9 @@ if (container) {
         if (uHandRightState == 0.0) {
           // Mouse hover: use screen-plane XY distance so front/back Nebula particles (z = ±14) disperse cleanly
           float d = length(pos.xy - uHandRight.xy);
-          float influence = smoothstep(12.0, 0.0, d);
+          float influence = smoothstep(11.4, 0.0, d);
           vec2 xyDir = length(pos.xy - uHandRight.xy) > 0.001 ? normalize(pos.xy - uHandRight.xy) : vec2(0.0, 1.0);
-          pos.xy += xyDir * influence * 8.0;
+          pos.xy += xyDir * influence * 7.6;
           pos.z += (aRandom.z - 0.5) * influence * 4.0;
         } else {
           // Webcam 3D hand tracking: use full 3D distance
