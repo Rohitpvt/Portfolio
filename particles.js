@@ -9,7 +9,7 @@ if (container) {
   const isMobile = window.innerWidth < 768;
   const CONFIG = {
     particleCount: isMobile ? 22000 : 120000,
-    cameraZ: isMobile ? 32 : 28,
+    cameraZ: isMobile ? 38 : 28,
     bgColor: 0x030305,
   };
 
@@ -43,7 +43,7 @@ if (container) {
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
   renderer.setSize(initW, initH);
   renderer.toneMapping = THREE.CineonToneMapping;
-  renderer.toneMappingExposure = isMobile ? 2.2 : 1.2;
+  renderer.toneMappingExposure = isMobile ? 1.6 : 1.2;
   renderer.domElement.style.display = 'block';
   renderer.domElement.style.width = '100%';
   renderer.domElement.style.height = '100%';
@@ -284,7 +284,7 @@ if (container) {
       }
 
       vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
-      gl_PointSize = (1.5 + aRandom.y * 2.0 + uAudio * 5.0) * (30.0 / -mvPosition.z) * ${isMobile ? '2.2' : '1.0'};
+      gl_PointSize = (1.5 + aRandom.y * 2.0 + uAudio * 5.0) * (30.0 / -mvPosition.z);
       gl_Position = projectionMatrix * mvPosition;
 
       float depthFade = smoothstep(60.0, 10.0, -mvPosition.z);
@@ -308,7 +308,7 @@ if (container) {
       glow = pow(max(glow, 0.0001), ${isMobile ? '0.85' : '1.5'});
 
       vec3 col = mix(uColor1, uColor2, smoothstep(-20.0, 20.0, vColor.x + vColor.y));
-      gl_FragColor = vec4(col, min(1.0, vAlpha * glow * ${isMobile ? '2.4' : '1.0'}));
+      gl_FragColor = vec4(col, min(1.0, vAlpha * glow * ${isMobile ? '1.6' : '1.0'}));
     }
   `;
 
@@ -404,7 +404,7 @@ if (container) {
           videoElement.srcObject.getTracks().forEach((t) => t.stop());
           videoElement.srcObject = null;
         }
-      } catch (e) {}
+      } catch (e) { }
       handsStarted = false;
       STATE.hands.active = false;
       STATE.hands.left.target.set(-100, 0, 0);
