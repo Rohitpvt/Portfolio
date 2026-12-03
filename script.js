@@ -257,7 +257,8 @@ const FALLBACK_CERTIFICATES = [
 
 let allCertificates = FALLBACK_CERTIFICATES;
 let certFilter = "all";
-let certsExpanded = false;
+const CERTS_PAGE_SIZE = 6;
+let visibleCertCount = CERTS_PAGE_SIZE;
 
 async function initCertificatesSection() {
   if (window.location.protocol !== "file:") {
@@ -279,7 +280,7 @@ async function initCertificatesSection() {
 
 function updateCertificateFilter(category) {
   certFilter = category;
-  if (category !== "all") certsExpanded = true;
+  visibleCertCount = CERTS_PAGE_SIZE;
 
   document.querySelectorAll(".cert-filter-btn").forEach((btn) => {
     const isActive = btn.getAttribute("data-cert-filter") === category;
@@ -291,15 +292,23 @@ function updateCertificateFilter(category) {
   renderCertificates();
 }
 
-function toggleMoreCertificates() {
-  certsExpanded = !certsExpanded;
+function loadMoreCertificates() {
+  visibleCertCount += CERTS_PAGE_SIZE;
   renderCertificates();
+}
+
+function collapseCertificates() {
+  visibleCertCount = CERTS_PAGE_SIZE;
+  renderCertificates();
+  const section = document.getElementById("certificates");
+  if (section) section.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
 function renderCertificates() {
   const grid = document.getElementById("certificates-grid");
-  const btn = document.getElementById("view-more-certs-btn");
-  const label = document.getElementById("view-more-certs-label");
+  const moreBtn = document.getElementById("view-more-certs-btn");
+  const moreLabel = document.getElementById("view-more-certs-label");
+  const lessBtn = document.getElementById("show-less-certs-btn");
   if (!grid) return;
 
   const filtered =
@@ -307,40 +316,46 @@ function renderCertificates() {
       ? allCertificates
       : allCertificates.filter((c) => c.category === certFilter);
 
-  const visible = certsExpanded ? filtered : filtered.slice(0, 6);
+  const visible = filtered.slice(0, visibleCertCount);
 
   grid.innerHTML = visible
     .map(
-      (cert, idx) => `
+      (cert) => `
       <a href="${cert.link}" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden bg-neutral-900/70 border border-white/10 hover:border-white/25 transition-all duration-500 flex flex-col">
-        <div class="relative h-44 w-full overflow-hidden bg-black">
+        <div class="relative h-28 sm:h-44 w-full overflow-hidden bg-black">
           <img src="${cert.image}" alt="${cert.title}" loading="lazy" class="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700">
           <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-transparent to-transparent"></div>
-          <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-black/70 backdrop-blur border border-white/10 text-[10px] font-mono uppercase tracking-wider text-emerald-400">
+          <span class="absolute top-2.5 left-2.5 sm:top-3 sm:left-3 px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-black/70 backdrop-blur border border-white/10 text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-emerald-400 max-w-[85%] truncate">
             ${cert.issuer}
           </span>
         </div>
-        <div class="p-5 flex items-center justify-between gap-3">
-          <div>
-            <h4 class="text-base font-bricolage font-medium text-white group-hover:text-emerald-50 transition-colors">${cert.title}</h4>
-            <p class="text-[11px] font-mono uppercase tracking-wider text-white/40 mt-1">${cert.category}</p>
+        <div class="p-3.5 sm:p-5 flex items-center justify-between gap-2 sm:gap-3 flex-1">
+          <div class="min-w-0">
+            <h4 class="text-xs sm:text-base font-bricolage font-medium text-white group-hover:text-emerald-50 transition-colors truncate">${cert.title}</h4>
+            <p class="text-[9px] sm:text-[11px] font-mono uppercase tracking-wider text-white/40 mt-0.5 sm:mt-1 truncate">${cert.category}</p>
           </div>
-          <div class="w-9 h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 group-hover:bg-white group-hover:text-black transition-colors shrink-0">
-            <iconify-icon icon="solar:arrow-right-up-linear" width="16"></iconify-icon>
+          <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-white/15 flex items-center justify-center text-white/60 group-hover:bg-white group-hover:text-black transition-colors shrink-0">
+            <iconify-icon icon="solar:arrow-right-up-linear" width="14"></iconify-icon>
           </div>
         </div>
       </a>`
     )
     .join("");
 
-  if (btn && label) {
-    if (filtered.length <= 6) {
-      btn.classList.add("hidden");
+  if (moreBtn && moreLabel) {
+    if (visible.length >= filtered.length) {
+      moreBtn.classList.add("hidden");
     } else {
-      btn.classList.remove("hidden");
-      label.textContent = certsExpanded
-        ? "Show Fewer Certifications"
-        : `View All ${filtered.length} Certifications`;
+      moreBtn.classList.remove("hidden");
+      moreLabel.textContent = `Load More (${visible.length} / ${filtered.length})`;
+    }
+  }
+
+  if (lessBtn) {
+    if (visibleCertCount > CERTS_PAGE_SIZE && filtered.length > CERTS_PAGE_SIZE) {
+      lessBtn.classList.remove("hidden");
+    } else {
+      lessBtn.classList.add("hidden");
     }
   }
 }
