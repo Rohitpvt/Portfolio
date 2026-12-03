@@ -151,15 +151,15 @@
             </span>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl sm:rounded-full bg-black/40 backdrop-blur-md border border-white/10 max-w-full">
-            <div class="flex flex-wrap items-center gap-1">
+          <div class="flex items-center gap-2 p-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+            <div class="hidden sm:flex items-center gap-1">
               <button type="button" data-mode="3" onclick="window.setHeroMode(3)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white text-black transition-all">Vortex</button>
               <button type="button" data-mode="0" onclick="window.setHeroMode(0)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Nebula</button>
               <button type="button" data-mode="1" onclick="window.setHeroMode(1)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Torus</button>
               <button type="button" data-mode="2" onclick="window.setHeroMode(2)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Lattice</button>
             </div>
-            <span class="w-px h-4 bg-white/15"></span>
-            <div class="flex items-center gap-1.5 pr-1">
+            <span class="hidden sm:inline-block w-px h-4 bg-white/15"></span>
+            <div class="flex items-center gap-1.5 px-1 sm:px-0 sm:pr-1">
               <button type="button" onclick="window.cycleHeroColor(0)" title="Indigo &amp; Teal (Default)" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-indigo-400 to-teal-400 ring-2 ring-white scale-110 transition-all"></button>
               <button type="button" onclick="window.cycleHeroColor(1)" title="Pink &amp; Blue" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-pink-400 to-blue-400 transition-all"></button>
               <button type="button" onclick="window.cycleHeroColor(2)" title="Orange &amp; Rose" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-orange-400 to-rose-600 transition-all"></button>
