@@ -122,6 +122,7 @@ if (container) {
     uniform float uHandLeftState;
     uniform float uHandRightState;
     uniform float uAudio;
+    uniform float uCameraZ;
 
     attribute vec3 aRandom;
     attribute float aIndex;
@@ -264,11 +265,14 @@ if (container) {
 
       if (uHandRight.x < 90.0) {
         if (uHandRightState == 0.0) {
-          // Mouse hover: use screen-plane XY distance so front/back Nebula particles (z = ±14) disperse cleanly
-          float d = length(pos.xy - uHandRight.xy);
+          // Mouse hover: project 3D particle onto z=0 view plane so Nebula, Torus & Lattice disperse as crisply as Vortex
+          float depth = max(uCameraZ - pos.z, 4.0);
+          vec2 projXY = pos.xy * (uCameraZ / depth);
+          vec2 diff = projXY - uHandRight.xy;
+          float d = length(diff);
           float influence = smoothstep(9.12, 0.0, d);
-          vec2 xyDir = length(pos.xy - uHandRight.xy) > 0.001 ? normalize(pos.xy - uHandRight.xy) : vec2(0.0, 1.0);
-          pos.xy += xyDir * influence * 6.08;
+          vec2 xyDir = d > 0.001 ? normalize(diff) : vec2(0.0, 1.0);
+          pos.xy += xyDir * influence * 6.08 * (depth / uCameraZ);
           pos.z += (aRandom.z - 0.5) * influence * 4.0;
         } else {
           // Webcam 3D hand tracking: use full 3D distance
@@ -345,6 +349,7 @@ if (container) {
       uHandLeftState: { value: 0 },
       uHandRightState: { value: 0 },
       uAudio: { value: 0 },
+      uCameraZ: { value: CONFIG.cameraZ },
       uColor1: { value: palettes[0].c1.clone() },
       uColor2: { value: palettes[0].c2.clone() },
     },
@@ -598,6 +603,7 @@ if (container) {
       camera.position.y = Math.cos(STATE.time * 0.15) * 2;
       camera.lookAt(0, 0, 0);
     }
+    material.uniforms.uCameraZ.value = camera.position.z;
 
     if (isMobile) {
       renderer.render(scene, camera);
