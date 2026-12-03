@@ -122,7 +122,7 @@
 
       <!-- Responsive Top HUD (In-Flow so it never overlaps hero content at any resolution) -->
       <div class="relative z-20 w-full max-w-[90rem] mx-auto px-4 md:px-12 flex flex-col sm:flex-row sm:items-start justify-between gap-3 pointer-events-none animate-slide-up [animation-delay:2.5s] opacity-0">
-        <!-- Left: Audio & Hand-Tracking -->
+        <!-- Left: Audio, Hand-Tracking & Mobile Color Palette -->
         <div class="flex items-center justify-between sm:justify-start gap-2 pointer-events-auto">
           <div class="flex items-center gap-2">
             <button id="btn-audio" type="button" title="Toggle Microphone Audio Reactivity" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/25 transition-all">
@@ -131,6 +131,12 @@
             <button id="btn-cam" type="button" title="Enable Webcam Hand Tracking" class="w-9 h-9 rounded-full bg-black/40 backdrop-blur-md border border-white/10 flex items-center justify-center text-white/60 hover:text-white hover:border-white/25 transition-all">
               <iconify-icon icon="solar:videocamera-record-linear" width="16"></iconify-icon>
             </button>
+            <!-- Mobile Color Palette (Right of Camera Button) -->
+            <div class="sm:hidden flex items-center gap-1.5 px-2.5 py-2 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
+              <button type="button" data-palette="0" onclick="window.cycleHeroColor(0)" title="Indigo &amp; Teal (Default)" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-indigo-400 to-teal-400 ring-2 ring-white scale-110 transition-all"></button>
+              <button type="button" data-palette="1" onclick="window.cycleHeroColor(1)" title="Pink &amp; Blue" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-pink-400 to-blue-400 transition-all"></button>
+              <button type="button" data-palette="2" onclick="window.cycleHeroColor(2)" title="Orange &amp; Rose" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-orange-400 to-rose-600 transition-all"></button>
+            </div>
             <div id="hand-status" class="hidden items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 uppercase tracking-wider">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span>Tracking</span>
@@ -142,9 +148,9 @@
           </div>
         </div>
 
-        <!-- Right: Live Badge + Particle Mode & Palette Switcher -->
-        <div class="flex flex-col items-start sm:items-end gap-2 pointer-events-auto">
-          <div class="hidden sm:flex px-4 py-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 items-center gap-3">
+        <!-- Right: Live Badge + Particle Mode & Palette Switcher (sm+) -->
+        <div class="hidden sm:flex flex-col items-end gap-2 pointer-events-auto">
+          <div class="flex px-4 py-2 rounded-lg bg-black/40 backdrop-blur-md border border-white/10 items-center gap-3">
             <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
             <span class="text-xs font-mono tracking-wider uppercase text-white/90">
               Live: Open to Opportunities
@@ -152,17 +158,17 @@
           </div>
 
           <div class="flex items-center gap-2 p-1.5 rounded-full bg-black/40 backdrop-blur-md border border-white/10">
-            <div class="hidden sm:flex items-center gap-1">
+            <div class="flex items-center gap-1">
               <button type="button" data-mode="3" onclick="window.setHeroMode(3)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider bg-white text-black transition-all">Vortex</button>
               <button type="button" data-mode="0" onclick="window.setHeroMode(0)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Nebula</button>
               <button type="button" data-mode="1" onclick="window.setHeroMode(1)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Torus</button>
               <button type="button" data-mode="2" onclick="window.setHeroMode(2)" class="hero-mode-btn px-2.5 py-1 rounded-full text-[10px] font-mono uppercase tracking-wider text-white/60 hover:text-white hover:bg-white/10 transition-all">Lattice</button>
             </div>
-            <span class="hidden sm:inline-block w-px h-4 bg-white/15"></span>
-            <div class="flex items-center gap-1.5 px-1 sm:px-0 sm:pr-1">
-              <button type="button" onclick="window.cycleHeroColor(0)" title="Indigo &amp; Teal (Default)" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-indigo-400 to-teal-400 ring-2 ring-white scale-110 transition-all"></button>
-              <button type="button" onclick="window.cycleHeroColor(1)" title="Pink &amp; Blue" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-pink-400 to-blue-400 transition-all"></button>
-              <button type="button" onclick="window.cycleHeroColor(2)" title="Orange &amp; Rose" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-orange-400 to-rose-600 transition-all"></button>
+            <span class="w-px h-4 bg-white/15"></span>
+            <div class="flex items-center gap-1.5 pr-1">
+              <button type="button" data-palette="0" onclick="window.cycleHeroColor(0)" title="Indigo &amp; Teal (Default)" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-indigo-400 to-teal-400 ring-2 ring-white scale-110 transition-all"></button>
+              <button type="button" data-palette="1" onclick="window.cycleHeroColor(1)" title="Pink &amp; Blue" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-pink-400 to-blue-400 transition-all"></button>
+              <button type="button" data-palette="2" onclick="window.cycleHeroColor(2)" title="Orange &amp; Rose" class="hero-palette-btn w-4 h-4 rounded-full bg-gradient-to-br from-orange-400 to-rose-600 transition-all"></button>
             </div>
           </div>
         </div>

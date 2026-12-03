@@ -510,8 +510,9 @@ if (container) {
 
   window.cycleHeroColor = (idx) => {
     STATE.colorPalette = idx;
-    document.querySelectorAll('.hero-palette-btn').forEach((btn, i) => {
-      if (i === idx) {
+    document.querySelectorAll('.hero-palette-btn').forEach((btn) => {
+      const pVal = Number(btn.getAttribute('data-palette'));
+      if (pVal === idx) {
         btn.classList.add('ring-2', 'ring-white', 'scale-110');
       } else {
         btn.classList.remove('ring-2', 'ring-white', 'scale-110');
