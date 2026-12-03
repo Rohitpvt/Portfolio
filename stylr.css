@@ -251,3 +251,45 @@ body {
 .font-oswald { font-family: 'Oswald', sans-serif !important; }
 .font-dm-sans { font-family: 'DM Sans', sans-serif !important; }
 .font-cormorant { font-family: 'Cormorant Garamond', serif !important; }
+
+/* Custom Dynamic Circle Cursor (Desktop / Fine Pointer Only) */
+@media (pointer: fine) {
+  body.custom-cursor-enabled,
+  body.custom-cursor-enabled * {
+    cursor: none !important;
+  }
+
+  #custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: rgba(255, 255, 255, 0.15);
+    pointer-events: none;
+    z-index: 99999;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+    mix-blend-mode: difference;
+  }
+
+  #custom-cursor.is-visible {
+    opacity: 1;
+  }
+
+  #custom-cursor.is-hover {
+    width: 28px;
+    height: 28px;
+    border-color: rgba(16, 185, 129, 0.95);
+    background: rgba(16, 185, 129, 0.18);
+    mix-blend-mode: normal;
+  }
+
+  #custom-cursor.is-pressed {
+    width: 10px;
+    height: 10px;
+  }
+}

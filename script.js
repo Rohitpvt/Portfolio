@@ -26,6 +26,7 @@
     initCertificatesSection();
     initContactForm();
     initRecruiterAnalyzer();
+    initCustomCursor();
   });
 })();
 
@@ -564,4 +565,51 @@ function initRecruiterAnalyzer() {
       `;
     }
   }
+}
+
+
+function initCustomCursor() {
+  if (!window.matchMedia("(pointer: fine)").matches) return;
+
+  const cursor = document.createElement("div");
+  cursor.id = "custom-cursor";
+  document.body.appendChild(cursor);
+  document.body.classList.add("custom-cursor-enabled");
+
+  let targetX = -100;
+  let targetY = -100;
+  let currentX = -100;
+  let currentY = -100;
+  let rafId = null;
+
+  const render = () => {
+    currentX += (targetX - currentX) * 0.35;
+    currentY += (targetY - currentY) * 0.35;
+    cursor.style.transform = `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+    if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+      rafId = requestAnimationFrame(render);
+    } else {
+      rafId = null;
+    }
+  };
+
+  window.addEventListener("mousemove", (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    if (!cursor.classList.contains("is-visible")) {
+      currentX = targetX;
+      currentY = targetY;
+      cursor.classList.add("is-visible");
+    }
+    const interactive = e.target.closest(
+      'a, button, input, textarea, select, [role="button"], .cursor-pointer'
+    );
+    cursor.classList.toggle("is-hover", Boolean(interactive));
+    if (!rafId) rafId = requestAnimationFrame(render);
+  });
+
+  window.addEventListener("mousedown", () => cursor.classList.add("is-pressed"));
+  window.addEventListener("mouseup", () => cursor.classList.remove("is-pressed"));
+  document.addEventListener("mouseleave", () => cursor.classList.remove("is-visible"));
+  document.addEventListener("mouseenter", () => cursor.classList.add("is-visible"));
 }
